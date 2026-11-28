@@ -1,10 +1,11 @@
 /* Legacy library URLs on the personal site.
    Sends /demo-library and /demo-library/... to the same path under /project-viz,
-   and /task-library and /task-library/... to the same path under /project-trial,
-   on this origin, keeping the query string and hash.
+   /task-library and /task-library/... to the same path under /project-trial,
+   and /construct-library and /construct-library/... to the same path under
+   /project-construct, on this origin, keeping the query string and hash.
    Any other path is left alone, including prefixes that only share a name
    (/demo-library-extra, /notes/demo-library/x, /task-library-extra,
-   /notes/task-library/x).
+   /notes/task-library/x, /construct-library-extra, /notes/construct-library/x).
 */
 (function (root, factory) {
 	var api = factory();
@@ -28,7 +29,8 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
 	var ROUTES = [
 		{ prefix: "/demo-library", replacement: "/project-viz" },
-		{ prefix: "/task-library", replacement: "/project-trial" }
+		{ prefix: "/task-library", replacement: "/project-trial" },
+		{ prefix: "/construct-library", replacement: "/project-construct" }
 	];
 
 	function rewrite(href, prefix, replacement) {
@@ -51,6 +53,10 @@
 		return rewrite(href, "/task-library", "/project-trial");
 	}
 
+	function legacyProjectConstructTarget(href) {
+		return rewrite(href, "/construct-library", "/project-construct");
+	}
+
 	function legacyLibraryTarget(href) {
 		var i;
 		for (i = 0; i < ROUTES.length; i++) {
@@ -65,6 +71,7 @@
 	return {
 		legacyProjectVizTarget: legacyProjectVizTarget,
 		legacyProjectTrialTarget: legacyProjectTrialTarget,
+		legacyProjectConstructTarget: legacyProjectConstructTarget,
 		legacyLibraryTarget: legacyLibraryTarget
 	};
 });
