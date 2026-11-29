@@ -309,6 +309,19 @@ ol {
 	border-left: 0;
 }
 
+/* The project links plus Resources fill the header. Pull the link padding
+   in only where a full-size row would wrap, and leave wider desktops unchanged. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+	.site-nav a {
+		padding-inline: 0.4rem;
+	}
+
+	.site-nav li.nav-separate {
+		margin-left: 0.5rem;
+		padding-left: 0.5rem;
+	}
+}
+
 .nav-backdrop {
 	position: fixed;
 	inset: 0;
